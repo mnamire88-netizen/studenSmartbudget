@@ -1,0 +1,36 @@
+{# Usage: {% include "includes/transaction_table.html" with items=recent show_actions=True %} #}
+{% load money %}
+<table class="table table-stack">
+  <thead>
+    <tr>
+      <th scope="col">Date</th>
+      <th scope="col">Type</th>
+      <th scope="col">Category</th>
+      <th scope="col">Description</th>
+      <th scope="col" class="number">Amount</th>
+      {% if show_actions %}<th scope="col"><span class="visually-hidden">Actions</span></th>{% endif %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in items %}
+    <tr>
+      <td data-label="Date" class="nowrap">{{ item.date|date:"j M Y" }}</td>
+      <td data-label="Type"><span class="type type-{{ item.kind }}">{% if item.kind == "income" %}Income{% else %}Expense{% endif %}</span></td>
+      <td data-label="Category">{{ item.category_name }}</td>
+      <td data-label="Description" class="description">{{ item.description|default:"–" }}</td>
+      <td data-label="Amount" class="number">{% if item.kind == "income" %}+{% else %}−{% endif %}{{ item.amount|money }}</td>
+      {% if show_actions %}
+      <td class="row-actions">
+        {% if item.kind == "income" %}
+        <a href="{% url 'transactions:income_edit' item.pk %}">Edit</a>
+        <a href="{% url 'transactions:income_delete' item.pk %}">Delete</a>
+        {% else %}
+        <a href="{% url 'transactions:expense_edit' item.pk %}">Edit</a>
+        <a href="{% url 'transactions:expense_delete' item.pk %}">Delete</a>
+        {% endif %}
+      </td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

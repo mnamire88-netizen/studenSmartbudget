@@ -1,0 +1,13 @@
+{% extends "base_auth.html" %}
+
+{% block title %}Create an account | Student Smart Budget Manager{% endblock %}
+
+{% block content %}
+<h1>Create an account</h1>
+<form method="post" class="form form-two-columns">
+  {% csrf_token %}
+  {% include "includes/form.html" %}
+  <button type="submit" class="button button-wide">Create account</button>
+</form>
+<p class="auth-switch">Already registered? <a href="{% url 'accounts:login' %}">Log in</a></p>
+{% endblock %}

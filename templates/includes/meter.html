@@ -1,0 +1,4 @@
+{# Progress bar for a budget. Needs a "status" variable. #}
+<div class="meter meter-{{ status.level }}" role="img" aria-label="{{ status.percent }}% of the budget is spent">
+  <span style="width: {{ status.bar }}%"></span>
+</div>

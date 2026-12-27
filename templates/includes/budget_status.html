@@ -1,0 +1,13 @@
+{# Progress bar for one budget. Usage: {% include "includes/budget_status.html" with status=overall %} #}
+{% load money %}
+<div class="budget-status">
+  <div class="budget-status-head">
+    <span class="budget-name">{% if status.budget.category %}{{ status.budget.category }}{% else %}Monthly budget{% endif %}</span>
+    <span class="badge badge-{{ status.level }}">{{ status.label }}</span>
+  </div>
+  {% include "includes/meter.html" %}
+  <div class="budget-status-foot">
+    <span>{{ status.spent|money }} of {{ status.budget.amount|money }} spent ({{ status.percent }}%)</span>
+    <span>{% if status.level == "over" %}Over by {{ status.overspent|money }}{% else %}{{ status.remaining|money }} left{% endif %}</span>
+  </div>
+</div>

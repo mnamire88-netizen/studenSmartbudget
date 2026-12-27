@@ -1,0 +1,18 @@
+{% extends "base_app.html" %}
+
+{% block title %}{{ title }} | Student Smart Budget Manager{% endblock %}
+{% block heading %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="card card-form">
+  <form method="post" class="form">
+    {% csrf_token %}
+    {% include "includes/form.html" %}
+    <p class="help">Need a different option? <a href="{% url 'transactions:category_list' %}">Manage categories</a></p>
+    <div class="form-actions">
+      <button type="submit" class="button">{{ button }}</button>
+      <a class="button button-secondary" href="{% url 'transactions:list' %}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

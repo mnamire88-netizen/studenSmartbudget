@@ -1,0 +1,51 @@
+{% extends "base_app.html" %}
+
+{% block title %}Categories | Student Smart Budget Manager{% endblock %}
+{% block heading %}Categories{% endblock %}
+{% block subheading %}<p class="subheading">Used to group your income and expenses</p>{% endblock %}
+
+{% block content %}
+<div class="two-columns">
+  <section class="card">
+    <div class="card-header">
+      <h2><span class="key key-expense"></span> Expense categories</h2>
+      <a href="{% url 'transactions:category_add' %}?kind=expense">Add</a>
+    </div>
+    <ul class="item-list">
+      {% for category in expense_categories %}
+      <li>
+        <span class="item-name">{{ category.name }}</span>
+        <span class="item-note">{{ category.expense_count }} expense{{ category.expense_count|pluralize }}</span>
+        <span class="row-actions">
+          <a href="{% url 'transactions:category_edit' category.pk %}">Rename</a>
+          <a href="{% url 'transactions:category_delete' category.pk %}">Delete</a>
+        </span>
+      </li>
+      {% empty %}
+      <li class="empty">No expense categories. Add one before recording an expense.</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2><span class="key key-income"></span> Income sources</h2>
+      <a href="{% url 'transactions:category_add' %}?kind=income">Add</a>
+    </div>
+    <ul class="item-list">
+      {% for category in income_sources %}
+      <li>
+        <span class="item-name">{{ category.name }}</span>
+        <span class="item-note">{{ category.income_count }} record{{ category.income_count|pluralize }}</span>
+        <span class="row-actions">
+          <a href="{% url 'transactions:category_edit' category.pk %}">Rename</a>
+          <a href="{% url 'transactions:category_delete' category.pk %}">Delete</a>
+        </span>
+      </li>
+      {% empty %}
+      <li class="empty">No income sources. Add one before recording income.</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

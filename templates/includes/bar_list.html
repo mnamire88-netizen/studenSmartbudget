@@ -1,0 +1,11 @@
+{# Horizontal bar chart. Usage: {% include "includes/bar_list.html" with rows=expense_summary tone="expense" %} #}
+{% load money %}
+<ul class="bar-list">
+  {% for row in rows %}
+  <li>
+    <span class="bar-name">{{ row.name }}</span>
+    <span class="bar-track"><span class="bar bar-{{ tone }}" style="width: {{ row.bar }}%"></span></span>
+    <span class="bar-value">{{ row.total|money }}</span>
+  </li>
+  {% endfor %}
+</ul>

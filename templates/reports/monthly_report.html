@@ -1,0 +1,107 @@
+{% extends "base_app.html" %}
+{% load static money %}
+
+{% block title %}Report for {{ month|date:"F Y" }} | Student Smart Budget Manager{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'css/charts.css' %}">
+<link rel="stylesheet" href="{% static 'css/reports.css' %}">
+{% endblock %}
+
+{% block heading %}Report for {{ month|date:"F Y" }}{% endblock %}
+{% block subheading %}<p class="subheading print-hint no-print">Press Ctrl + P to print this page or save it as a PDF</p>{% endblock %}
+{% block actions %}
+<nav class="month-nav no-print" aria-label="Month">
+  <a href="?month={{ previous_month|date:'Y-m' }}">‹ {{ previous_month|date:"M Y" }}</a>
+  <strong>{{ month|date:"F Y" }}</strong>
+  {% if next_month %}<a href="?month={{ next_month|date:'Y-m' }}">{{ next_month|date:"M Y" }} ›</a>{% endif %}
+</nav>
+{% endblock %}
+
+{% block content %}
+<section class="stats" aria-label="Summary">
+  <div class="stat">
+    <h2><span class="key key-income"></span> Monthly income</h2>
+    <p class="stat-value">{{ total_income|money }}</p>
+  </div>
+  <div class="stat">
+    <h2><span class="key key-expense"></span> Monthly expenses</h2>
+    <p class="stat-value">{{ total_expenses|money }}</p>
+  </div>
+  <div class="stat stat-main">
+    <h2>Remaining balance</h2>
+    <p class="stat-value">{{ balance|money }}</p>
+    <p class="stat-note">Income minus expenses</p>
+  </div>
+  <div class="stat">
+    <h2>Budget used</h2>
+    {% if overall %}
+    <p class="stat-value">{{ overall.percent }}%</p>
+    <p class="stat-note">{{ overall.spent|money }} of {{ overall.budget.amount|money }}</p>
+    {% else %}
+    <p class="stat-value stat-empty">Not set</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <h2>Income and expenses over six months</h2>
+    <span class="legend"><span><span class="key key-income"></span> Income</span><span><span class="key key-expense"></span> Expenses</span></span>
+  </div>
+  <div class="columns">
+    <div class="columns-axis" aria-hidden="true">
+      <span>{{ trend.top|money_short }}</span><span>{{ trend.middle|money_short }}</span><span>{{ 0|money_short }}</span>
+    </div>
+    <div class="columns-plot">
+      {% for m in trend.months %}
+      <div class="column-group" role="img" tabindex="0" aria-label="{{ m.month|date:'F Y' }}: income {{ m.income|money }}, expenses {{ m.expenses|money }}">
+        <span class="column column-income" style="height: {{ m.income_height }}%"></span>
+        <span class="column column-expense" style="height: {{ m.expenses_height }}%"></span>
+        <span class="column-tip" aria-hidden="true">
+          <strong>{{ m.month|date:"F Y" }}</strong>
+          <span><span class="key key-income"></span> Income <b>{{ m.income|money }}</b></span>
+          <span><span class="key key-expense"></span> Expenses <b>{{ m.expenses|money }}</b></span>
+        </span>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="columns-labels" aria-hidden="true">
+      {% for m in trend.months %}<span>{{ m.month|date:"M" }}</span>{% endfor %}
+    </div>
+  </div>
+  <details class="table-view">
+    <summary>Show these numbers as a table</summary>
+    <table class="table">
+      <thead><tr><th scope="col">Month</th><th scope="col" class="number">Income</th><th scope="col" class="number">Expenses</th><th scope="col" class="number">Balance</th></tr></thead>
+      <tbody>
+        {% for m in trend.months %}
+        <tr><th scope="row">{{ m.month|date:"M Y" }}</th><td class="number">{{ m.income|money }}</td><td class="number">{{ m.expenses|money }}</td><td class="number">{{ m.net|money }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </details>
+</section>
+
+<div class="two-columns">
+  <section class="card">
+    <div class="card-header"><h2>Expenses by category</h2></div>
+    {% include "reports/category_table.html" with rows=expense_summary tone="expense" total=total_expenses empty="No expenses this month." heading="Category" %}
+  </section>
+  <section class="card">
+    <div class="card-header"><h2>Income by source</h2></div>
+    {% include "reports/category_table.html" with rows=income_summary tone="income" total=total_income empty="No income this month." heading="Source" %}
+  </section>
+</div>
+
+<section class="card">
+  <div class="card-header">
+    <h2>Transaction history</h2>
+    <span class="card-note">{{ transactions|length }} transaction{{ transactions|length|pluralize }}</span>
+  </div>
+  {% if transactions %}
+  {% include "includes/transaction_table.html" with items=transactions %}
+  {% else %}
+  <p class="empty">No transactions in {{ month|date:"F Y" }}.</p>
+  {% endif %}
+</section>
+{% endblock %}

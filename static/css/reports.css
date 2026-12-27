@@ -1,0 +1,75 @@
+/* reports.css: report tables and the printed version of the report. */
+
+.summary-table .bar-cell {
+  width: 40%;
+  vertical-align: middle;
+}
+
+.summary-table tfoot > tr > * {
+  border-top: 1px solid #a9bac5;
+  border-bottom: 0;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .print-hint {
+    display: none;
+  }
+
+  .summary-table .bar-cell {
+    width: 25%;
+  }
+}
+
+@media print {
+  body {
+    background: none;
+    font-size: 10pt;
+  }
+
+  .sidebar,
+  .topbar,
+  .menu-toggle,
+  .skip-link,
+  .table-view,
+  .no-print {
+    display: none !important;
+  }
+
+  .shell {
+    display: block;
+  }
+
+  .content {
+    max-width: none;
+    padding: 0;
+  }
+
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .stat-value {
+    font-size: 1.25rem;
+  }
+
+  .card {
+    break-inside: avoid;
+  }
+
+  /* The transaction history can be longer than one page. */
+  .content > .card:last-child {
+    break-inside: auto;
+  }
+
+  /* Print the coloured bars even when the browser hides backgrounds. */
+  .bar,
+  .column,
+  .columns-plot,
+  .key,
+  .type::before,
+  .stat-main {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

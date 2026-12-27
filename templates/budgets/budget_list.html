@@ -1,0 +1,66 @@
+{% extends "base_app.html" %}
+{% load static money %}
+
+{% block title %}My budget | Student Smart Budget Manager{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/charts.css' %}">{% endblock %}
+{% block heading %}My budget{% endblock %}
+{% block actions %}
+<nav class="month-nav" aria-label="Month">
+  <a href="?month={{ previous_month|date:'Y-m' }}">‹ {{ previous_month|date:"M Y" }}</a>
+  <strong>{{ month|date:"F Y" }}</strong>
+  <a href="?month={{ next_month|date:'Y-m' }}">{{ next_month|date:"M Y" }} ›</a>
+</nav>
+{% endblock %}
+
+{% block content %}
+{% include "includes/budget_warnings.html" %}
+
+<section class="card">
+  <div class="card-header">
+    <h2>Monthly budget {% if overall %}<span class="badge badge-{{ overall.level }}">{{ overall.label }}</span>{% endif %}</h2>
+    {% if overall %}
+    <span class="row-actions">
+      <a href="{% url 'budgets:edit' overall.budget.pk %}">Edit</a>
+      <a href="{% url 'budgets:delete' overall.budget.pk %}">Delete</a>
+    </span>
+    {% endif %}
+  </div>
+  {% if overall %}
+  <div class="budget-figures">
+    <div><span>Budget</span><strong>{{ overall.budget.amount|money }}</strong></div>
+    <div><span>Spent</span><strong>{{ overall.spent|money }}</strong></div>
+    <div><span>Remaining</span><strong>{{ overall.remaining|money }}</strong></div>
+  </div>
+  {% include "includes/meter.html" with status=overall %}
+  <p class="meter-note">{{ overall.percent }}% of the budget is spent</p>
+  {% else %}
+  <p class="empty">No monthly budget for {{ month|date:"F Y" }}. Set one to limit your total spending.</p>
+  <a class="button" href="{% url 'budgets:monthly_add' %}?month={{ month|date:'Y-m' }}">Set monthly budget</a>
+  {% endif %}
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <h2>Category budgets</h2>
+    <a href="{% url 'budgets:category_add' %}?month={{ month|date:'Y-m' }}">Add category budget</a>
+  </div>
+  {% if over_allocated %}
+  <p class="alert alert-info">Your category budgets add up to {{ allocated|money }}, which is {{ over_allocated|money }} more than your monthly budget.</p>
+  {% endif %}
+  {% if categories %}
+  <div class="budget-grid">
+    {% for status in categories %}
+    <div>
+      {% include "includes/budget_status.html" %}
+      <span class="row-actions">
+        <a href="{% url 'budgets:edit' status.budget.pk %}">Edit</a>
+        <a href="{% url 'budgets:delete' status.budget.pk %}">Delete</a>
+      </span>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">No category budgets for {{ month|date:"F Y" }}. Add one to limit spending on something specific, such as food.</p>
+  {% endif %}
+</section>
+{% endblock %}

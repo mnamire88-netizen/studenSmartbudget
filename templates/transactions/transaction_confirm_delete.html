@@ -1,0 +1,22 @@
+{% extends "base_app.html" %}
+{% load money %}
+
+{% block title %}{{ title }} | Student Smart Budget Manager{% endblock %}
+{% block heading %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="card card-form">
+  <p>This record will be deleted permanently, and your totals will change.</p>
+  <dl class="details">
+    <div><dt>Amount</dt><dd>{{ item.amount|money }}</dd></div>
+    <div><dt>Category</dt><dd>{{ item.category_name }}</dd></div>
+    <div><dt>Date</dt><dd>{{ item.date|date:"j F Y" }}</dd></div>
+    {% if item.description %}<div><dt>Description</dt><dd>{{ item.description }}</dd></div>{% endif %}
+  </dl>
+  <form method="post" class="form-actions">
+    {% csrf_token %}
+    <button type="submit" class="button button-danger">{{ title }}</button>
+    <a class="button button-secondary" href="{% url 'transactions:list' %}">Cancel</a>
+  </form>
+</section>
+{% endblock %}

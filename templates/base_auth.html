@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{# Layout for the login and registration pages. #}
+{% load static %}
+
+{% block styles %}<link rel="stylesheet" href="{% static 'css/auth.css' %}">{% endblock %}
+
+{% block body %}
+<div class="auth">
+  <div class="auth-side">
+    <span class="brand">{% include "includes/brand.html" %}</span>
+    <div class="auth-art" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <p class="auth-text">Record what comes in, record what goes out, and see how much of this month's budget is left.</p>
+  </div>
+  <main class="auth-main">
+    <div class="auth-form">
+      {% include "includes/messages.html" %}
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</div>
+{% endblock %}

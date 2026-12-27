@@ -1,0 +1,104 @@
+{% extends "base_app.html" %}
+{% load static money %}
+
+{% block title %}Dashboard | Student Smart Budget Manager{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'css/charts.css' %}">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block heading %}Hello, {{ user.first_name|default:user.username }}{% endblock %}
+{% block subheading %}<p class="subheading">Your finances for {{ month|date:"F Y" }}</p>{% endblock %}
+
+{% block content %}
+{% include "includes/budget_warnings.html" %}
+
+<section class="stats" aria-label="Summary">
+  <div class="stat stat-main">
+    <h2>Total Balance</h2>
+    <p class="stat-value">{{ balance|money }}</p>
+    <p class="stat-note">All income minus all expenses</p>
+  </div>
+  <div class="stat">
+    <h2><span class="key key-income"></span> Total Income</h2>
+    <p class="stat-value">{{ total_income|money }}</p>
+    <p class="stat-note">{{ month_income|money }} this month</p>
+  </div>
+  <div class="stat">
+    <h2><span class="key key-expense"></span> Total Expenses</h2>
+    <p class="stat-value">{{ total_expenses|money }}</p>
+    <p class="stat-note">{{ month_expenses|money }} this month</p>
+  </div>
+  <div class="stat">
+    <h2>Remaining Budget</h2>
+    {% if overall %}
+    <p class="stat-value">{{ overall.remaining|money }}</p>
+    <p class="stat-note">of {{ overall.budget.amount|money }} for {{ month|date:"F" }}</p>
+    {% else %}
+    <p class="stat-value stat-empty">Not set</p>
+    <p class="stat-note"><a href="{% url 'budgets:monthly_add' %}">Set a budget for {{ month|date:"F" }}</a></p>
+    {% endif %}
+  </div>
+</section>
+
+<div class="dashboard-grid">
+  <section class="card area-budget">
+    <div class="card-header">
+      <h2>Monthly Budget Overview</h2>
+      <a href="{% url 'budgets:list' %}">View budgets</a>
+    </div>
+    {% if overall or category_budgets %}
+      {% if overall %}{% include "includes/budget_status.html" with status=overall %}{% endif %}
+      {% for status in category_budgets %}{% include "includes/budget_status.html" %}{% endfor %}
+    {% else %}
+    <p class="empty">You have no budget for {{ month|date:"F" }} yet. <a href="{% url 'budgets:monthly_add' %}">Set a monthly budget</a> to see how much you can still spend.</p>
+    {% endif %}
+  </section>
+
+  <section class="card area-actions">
+    <div class="card-header"><h2>Quick Actions</h2></div>
+    <div class="quick-actions">
+      <a href="{% url 'transactions:expense_add' %}">{% include "includes/icon.html" with name="expense" %} Add expense</a>
+      <a href="{% url 'transactions:income_add' %}">{% include "includes/icon.html" with name="income" %} Add income</a>
+      <a href="{% url 'budgets:list' %}">{% include "includes/icon.html" with name="budget" %} Manage budget</a>
+      <a href="{% url 'reports:monthly' %}">{% include "includes/icon.html" with name="report" %} View report</a>
+    </div>
+  </section>
+
+  <section class="card area-expenses">
+    <div class="card-header">
+      <h2>Expense Summary</h2>
+      <span class="card-note">{{ month|date:"F Y" }}</span>
+    </div>
+    {% if expense_summary %}
+    {% include "includes/bar_list.html" with rows=expense_summary tone="expense" %}
+    {% else %}
+    <p class="empty">No expenses this month.</p>
+    {% endif %}
+  </section>
+
+  <section class="card area-income">
+    <div class="card-header">
+      <h2>Income Summary</h2>
+      <span class="card-note">{{ month|date:"F Y" }}</span>
+    </div>
+    {% if income_summary %}
+    {% include "includes/bar_list.html" with rows=income_summary tone="income" %}
+    {% else %}
+    <p class="empty">No income this month.</p>
+    {% endif %}
+  </section>
+
+  <section class="card area-recent">
+    <div class="card-header">
+      <h2>Recent Transactions</h2>
+      <a href="{% url 'transactions:list' %}">View all</a>
+    </div>
+    {% if recent %}
+    {% include "includes/transaction_table.html" with items=recent %}
+    {% else %}
+    <p class="empty">Nothing recorded yet. <a href="{% url 'transactions:income_add' %}">Add your first income</a> or <a href="{% url 'transactions:expense_add' %}">add an expense</a>.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

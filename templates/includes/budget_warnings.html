@@ -1,0 +1,8 @@
+{# Needs a "warnings" list of budget statuses that are near or over their limit. #}
+{% if warnings %}
+<div class="messages">
+  {% for status in warnings %}
+  <p class="alert alert-{% if status.level == 'over' %}error{% else %}warning{% endif %}"><strong>Budget warning.</strong> {{ status.warning }}</p>
+  {% endfor %}
+</div>
+{% endif %}

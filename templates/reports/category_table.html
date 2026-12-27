@@ -1,0 +1,23 @@
+{% load money %}
+{% if rows %}
+<table class="table summary-table">
+  <thead>
+    <tr><th scope="col">{{ heading }}</th><th scope="col"><span class="visually-hidden">Bar</span></th><th scope="col" class="number">Amount</th><th scope="col" class="number">Share</th></tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr>
+      <th scope="row">{{ row.name }}</th>
+      <td class="bar-cell"><span class="bar bar-{{ tone }}" style="width: {{ row.bar }}%"></span></td>
+      <td class="number">{{ row.total|money }}</td>
+      <td class="number">{{ row.share }}%</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr><th scope="row" colspan="2">Total</th><td class="number">{{ total|money }}</td><td></td></tr>
+  </tfoot>
+</table>
+{% else %}
+<p class="empty">{{ empty }}</p>
+{% endif %}

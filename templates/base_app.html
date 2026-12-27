@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{# Layout for every page behind the login: sidebar on the left, content on the right. #}
+
+{% block body %}
+{% with current=request.resolver_match.view_name %}
+<a class="skip-link" href="#content">Skip to content</a>
+
+{# On small screens this checkbox opens and closes the menu, so no JavaScript is needed. #}
+<input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Show menu">
+<div class="topbar">
+  <span class="brand">{% include "includes/brand.html" %}</span>
+  <label for="menu-toggle" class="menu-button">{% include "includes/icon.html" with name="menu" %} Menu</label>
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="{% url 'dashboard:home' %}">{% include "includes/brand.html" %}</a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="{% url 'dashboard:home' %}" {% if current == "dashboard:home" %}aria-current="page"{% endif %}>
+        {% include "includes/icon.html" with name="dashboard" %} Dashboard</a>
+      <a href="{% url 'transactions:list' %}" {% if current == "transactions:list" %}aria-current="page"{% endif %}>
+        {% include "includes/icon.html" with name="list" %} My Transactions</a>
+      <a href="{% url 'transactions:income_add' %}" {% if current == "transactions:income_add" %}aria-current="page"{% endif %}>
+        {% include "includes/icon.html" with name="income" %} Add Income</a>
+      <a href="{% url 'transactions:expense_add' %}" {% if current == "transactions:expense_add" %}aria-current="page"{% endif %}>
+        {% include "includes/icon.html" with name="expense" %} Add Expense</a>
+      <a href="{% url 'budgets:list' %}" {% if request.resolver_match.app_name == "budgets" %}aria-current="page"{% endif %}>
+        {% include "includes/icon.html" with name="budget" %} My Budget</a>
+      <a href="{% url 'transactions:category_list' %}" {% if "category" in request.resolver_match.url_name and request.resolver_match.app_name == "transactions" %}aria-current="page"{% endif %}>
+        {% include "includes/icon.html" with name="category" %} Categories</a>
+      <a href="{% url 'reports:monthly' %}" {% if current == "reports:monthly" %}aria-current="page"{% endif %}>
+        {% include "includes/icon.html" with name="report" %} Reports</a>
+    </nav>
+
+    <div class="nav nav-account">
+      <a href="{% url 'accounts:profile' %}" {% if request.resolver_match.app_name == "accounts" %}aria-current="page"{% endif %}>
+        {% include "includes/icon.html" with name="profile" %} Profile</a>
+      {# Logging out changes data, so it is sent as a POST form with a CSRF token. #}
+      <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit">{% include "includes/icon.html" with name="logout" %} Logout</button>
+      </form>
+    </div>
+  </aside>
+
+  <main class="content" id="content">
+    <header class="page-header">
+      <div>
+        <h1>{% block heading %}{% endblock %}</h1>
+        {% block subheading %}{% endblock %}
+      </div>
+      {% block actions %}{% endblock %}
+    </header>
+    {% include "includes/messages.html" %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endwith %}
+{% endblock %}

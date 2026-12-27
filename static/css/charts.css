@@ -1,0 +1,291 @@
+/* charts.css: budget progress bars and bar charts drawn with HTML and CSS. */
+
+/* --- Budget progress --- */
+
+.budget-status {
+  display: grid;
+  gap: 0.4375rem;
+}
+
+.budget-status + .budget-status {
+  margin-top: 1.125rem;
+}
+
+.budget-status-head,
+.budget-status-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.125rem 1rem;
+}
+
+.budget-status-foot {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.budget-name {
+  font-weight: 500;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.0625rem 0.5625rem;
+  border-radius: 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.badge-ok {
+  background: var(--ok-pale);
+  color: #17613a;
+}
+
+.badge-warning {
+  background: var(--warning-pale);
+  color: #744d00;
+}
+
+.badge-over {
+  background: var(--danger-pale);
+  color: #982323;
+}
+
+.meter {
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 0.25rem;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  border-radius: 0.25rem;
+}
+
+.meter-ok {
+  background: var(--ok-pale);
+}
+
+.meter-ok span {
+  background: var(--ok);
+}
+
+.meter-warning {
+  background: var(--warning-pale);
+}
+
+.meter-warning span {
+  background: var(--warning);
+}
+
+.meter-over {
+  background: var(--danger-pale);
+}
+
+.meter-over span {
+  background: var(--danger);
+}
+
+.meter-note {
+  margin-top: 0.4375rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.budget-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3rem;
+  margin-bottom: 1.25rem;
+}
+
+.budget-figures span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.budget-figures strong {
+  font-size: 1.375rem;
+  font-weight: 650;
+}
+
+.budget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 1.75rem 2.5rem;
+}
+
+.budget-grid .row-actions {
+  display: block;
+  margin-top: 0.25rem;
+  text-align: left;
+}
+
+/* --- Horizontal bars --- */
+
+.bar {
+  display: block;
+  height: 0.75rem;
+  border-radius: 0 4px 4px 0;
+}
+
+.bar-income {
+  background: var(--income);
+}
+
+.bar-expense {
+  background: var(--expense);
+}
+
+.bar-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.bar-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 1rem;
+  font-size: 0.9375rem;
+}
+
+.bar-name {
+  overflow-wrap: anywhere;
+}
+
+.bar-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.bar-track {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+
+/* --- Legend and vertical columns --- */
+
+.legend {
+  display: flex;
+  gap: 1.125rem;
+  color: var(--muted);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem 0.75rem;
+  padding-top: 0.5rem;
+}
+
+.columns-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* Half a line taller than the plot at each end, so labels line up with it. */
+  height: 13.75rem;
+  margin-block: -0.625rem;
+  line-height: 1.25rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.columns-plot {
+  display: flex;
+  height: 12.5rem;
+  border-bottom: 1px solid #a9bac5;
+  /* Two thin lines: one at the top of the chart and one halfway. */
+  background:
+    linear-gradient(var(--line), var(--line)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--line), var(--line)) 0 50% / 100% 1px no-repeat;
+}
+
+.column-group {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+}
+
+.column-group:hover {
+  background: rgb(15 47 69 / 5%);
+}
+
+.column {
+  width: min(1.5rem, 32%);
+  border-radius: 4px 4px 0 0;
+}
+
+.column-income {
+  background: var(--income);
+}
+
+.column-expense {
+  background: var(--expense);
+}
+
+.columns-labels {
+  display: flex;
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.columns-labels span {
+  flex: 1;
+}
+
+/* Exact numbers, shown when a month is hovered or focused. */
+.column-tip {
+  position: absolute;
+  bottom: calc(100% - 3rem);
+  left: 50%;
+  z-index: 2;
+  display: none;
+  gap: 0.125rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), 0 6px 20px rgb(15 47 69 / 18%);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.column-group:hover .column-tip,
+.column-group:focus .column-tip {
+  display: grid;
+}
+
+.column-group:first-child .column-tip {
+  left: 0;
+  transform: none;
+}
+
+.column-group:last-child .column-tip {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+.table-view {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+}
+
+.table-view summary {
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.table-view .table {
+  margin-top: 0.5rem;
+}

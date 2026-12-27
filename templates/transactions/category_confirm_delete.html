@@ -1,0 +1,16 @@
+{% extends "base_app.html" %}
+
+{% block title %}Delete category | Student Smart Budget Manager{% endblock %}
+{% block heading %}Delete category{% endblock %}
+
+{% block content %}
+<section class="card card-form">
+  <p><strong>{{ category.name }}</strong> will be deleted permanently.
+  {% if budget_count %}{{ budget_count }} budget{{ budget_count|pluralize }} set for this category will be deleted too.{% endif %}</p>
+  <form method="post" class="form-actions">
+    {% csrf_token %}
+    <button type="submit" class="button button-danger">Delete category</button>
+    <a class="button button-secondary" href="{% url 'transactions:category_list' %}">Cancel</a>
+  </form>
+</section>
+{% endblock %}

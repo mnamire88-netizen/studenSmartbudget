@@ -1,0 +1,52 @@
+{% extends "base_app.html" %}
+{% load money %}
+
+{% block title %}My transactions | Student Smart Budget Manager{% endblock %}
+{% block heading %}My transactions{% endblock %}
+{% block actions %}
+<div class="actions">
+  <a class="button button-secondary" href="{% url 'transactions:income_add' %}">Add income</a>
+  <a class="button" href="{% url 'transactions:expense_add' %}">Add expense</a>
+</div>
+{% endblock %}
+
+{% block content %}
+<nav class="tabs" aria-label="Transaction type">
+  <a href="{% querystring type=None category=None page=None %}" {% if not active_type %}aria-current="true"{% endif %}>All</a>
+  <a href="{% querystring type='income' category=None page=None %}" {% if active_type == "income" %}aria-current="true"{% endif %}>Income history</a>
+  <a href="{% querystring type='expense' category=None page=None %}" {% if active_type == "expense" %}aria-current="true"{% endif %}>Expense history</a>
+</nav>
+
+<section class="card">
+  <form method="get" class="form filters">
+    {% include "includes/form.html" %}
+    <div class="form-actions">
+      <button type="submit" class="button button-secondary">Filter</button>
+      {% if is_filtered %}<a href="{% url 'transactions:list' %}{% if active_type %}?type={{ active_type }}{% endif %}">Clear</a>{% endif %}
+    </div>
+  </form>
+
+  {% if page.object_list %}
+  <p class="totals">
+    <span><strong>{{ page.paginator.count }}</strong> transaction{{ page.paginator.count|pluralize }}</span>
+    {% if active_type != "expense" %}<span>Income <strong>{{ total_income|money }}</strong></span>{% endif %}
+    {% if active_type != "income" %}<span>Expenses <strong>{{ total_expenses|money }}</strong></span>{% endif %}
+    {% if not active_type %}<span>Difference <strong>{{ net|money }}</strong></span>{% endif %}
+  </p>
+  {% include "includes/transaction_table.html" with items=page.object_list show_actions=True %}
+
+  {% if page.has_other_pages %}
+  <nav class="pagination" aria-label="Pages">
+    {% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">Newer</a>{% else %}<span></span>{% endif %}
+    <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">Older</a>{% else %}<span></span>{% endif %}
+  </nav>
+  {% endif %}
+
+  {% elif is_filtered %}
+  <p class="empty">No transactions match these filters.</p>
+  {% else %}
+  <p class="empty">Nothing recorded here yet. Use the buttons above to add income or an expense.</p>
+  {% endif %}
+</section>
+{% endblock %}

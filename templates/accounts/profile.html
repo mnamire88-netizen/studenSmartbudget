@@ -1,0 +1,25 @@
+{% extends "base_app.html" %}
+
+{% block title %}Profile | Student Smart Budget Manager{% endblock %}
+{% block heading %}Profile{% endblock %}
+{% block actions %}
+<div class="actions">
+  <a class="button button-secondary" href="{% url 'accounts:password_change' %}">Change password</a>
+  <a class="button" href="{% url 'accounts:profile_edit' %}">Edit profile</a>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="card card-narrow">
+  <dl class="details">
+    <div><dt>Name</dt><dd>{{ user.get_full_name|default:"Not set" }}</dd></div>
+    <div><dt>Username</dt><dd>{{ user.username }}</dd></div>
+    <div><dt>Email</dt><dd>{{ user.email|default:"Not set" }}</dd></div>
+    <div><dt>Phone</dt><dd>{{ profile.phone|default:"Not set" }}</dd></div>
+    <div><dt>Student ID</dt><dd>{{ profile.student_id|default:"Not set" }}</dd></div>
+    <div><dt>University</dt><dd>{{ profile.university|default:"Not set" }}</dd></div>
+    <div><dt>Course or programme</dt><dd>{{ profile.course|default:"Not set" }}</dd></div>
+    <div><dt>Member since</dt><dd>{{ user.date_joined|date:"j F Y" }}</dd></div>
+  </dl>
+</section>
+{% endblock %}

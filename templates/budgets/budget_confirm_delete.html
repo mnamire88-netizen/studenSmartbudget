@@ -1,0 +1,21 @@
+{% extends "base_app.html" %}
+{% load money %}
+
+{% block title %}Delete budget | Student Smart Budget Manager{% endblock %}
+{% block heading %}Delete budget{% endblock %}
+
+{% block content %}
+<section class="card card-form">
+  <p>This budget will be deleted permanently. Your transactions stay as they are.</p>
+  <dl class="details">
+    <div><dt>Budget</dt><dd>{{ budget.name }}</dd></div>
+    <div><dt>Month</dt><dd>{{ budget.month|date:"F Y" }}</dd></div>
+    <div><dt>Amount</dt><dd>{{ budget.amount|money }}</dd></div>
+  </dl>
+  <form method="post" class="form-actions">
+    {% csrf_token %}
+    <button type="submit" class="button button-danger">Delete budget</button>
+    <a class="button button-secondary" href="{% url 'budgets:list' %}?month={{ budget.month|date:'Y-m' }}">Cancel</a>
+  </form>
+</section>
+{% endblock %}
