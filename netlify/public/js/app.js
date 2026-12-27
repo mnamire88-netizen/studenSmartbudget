@@ -85,7 +85,6 @@ function loginPage() {
       <form class="form" novalidate>
         ${fieldsHtml(fields, values, errors)}
         <button type="submit" class="button button-wide">Log in</button>
-        <button type="button" class="button button-secondary button-wide" id="sample">Open the sample account</button>
       </form>
       <p class="auth-switch">New here? <a href="#/register">Create an account</a></p>
       <p class="help">Accounts and records are saved only in this browser.</p>`,
@@ -122,7 +121,7 @@ function registerPage() {
       const { username, firstName, lastName, email } = trimAll(values);
       if (!errors.username) {
         if (!/^[\w.@+-]+$/.test(username)) errors.username = "Use only letters, numbers and @ . + - _";
-        else if (findUser(username) || sameText(username, SAMPLE_USERNAME)) errors.username = "This username is already taken.";
+        else if (findUser(username)) errors.username = "This username is already taken.";
       }
       checkEmail(errors, email);
       checkNewPassword(errors, values.password, values.repeated, username);
@@ -418,7 +417,6 @@ function show(page, values, errors) {
   root.innerHTML = (page.layout || appLayout)(page, page.content(values, errors), shown).text;
 
   document.getElementById("logout")?.addEventListener("click", () => { logOut(); go("#/login"); });
-  document.getElementById("sample")?.addEventListener("click", () => attempt(async () => { await openSampleAccount(); go("#/dashboard"); }));
 
   const filters = document.getElementById("filters");
   filters?.addEventListener("submit", (event) => {

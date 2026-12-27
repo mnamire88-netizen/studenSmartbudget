@@ -121,7 +121,7 @@ async function createUser(details, password) {
   };
   INCOME_SOURCES.forEach((name) => addRecord(user, "categories", { kind: "income", name }));
   EXPENSE_CATEGORIES.forEach((name) => addRecord(user, "categories", { kind: "expense", name }));
-  saveUsers([...loadUsers().filter((item) => !sameText(item.username, user.username)), user]);
+  saveUsers([...loadUsers(), user]);
   return user;
 }
 
@@ -195,55 +195,4 @@ function monthlyTrend(user, lastMonth) {
   });
   const top = roundUp(Math.max(...months.flatMap((item) => [item.income, item.expenses])));
   return { months, top };
-}
-
-// --- Sample account ----------------------------------------------------------
-
-const SAMPLE_USERNAME = "demo_student";
-const SAMPLE_INCOME = [
-  [1, "Monthly Allowance", 450, "Allowance for the month"],
-  [3, "Scholarship", 300, "Scholarship payment"],
-  [15, "Part-time Work", 180, "Library assistant shifts"],
-];
-const SAMPLE_EXPENSES = [
-  [1, "Accommodation", 280, "Hostel rent"],
-  [2, "Internet", 25, "Monthly data plan"],
-  [3, "Food", 62, "Groceries"],
-  [5, "Transportation", 30, "Bus pass"],
-  [8, "Education", 45, "Course handouts and printing"],
-  [10, "Food", 48, "Campus meals"],
-  [13, "Entertainment", 18, "Cinema with friends"],
-  [17, "Food", 55, "Groceries"],
-  [20, "Personal Expenses", 35, "Toiletries"],
-  [24, "Transportation", 22, "Trip home"],
-];
-const SAMPLE_BUDGETS = [["Food", 170], ["Transportation", 65], ["Education", 100], ["Entertainment", 40]];
-// Makes the months differ from each other. The last value is the current month.
-const SAMPLE_PERCENT = [90, 105, 85, 120, 100, 110];
-
-/* Open the sample account. It is made again when a new month has started. */
-async function openSampleAccount() {
-  const existing = findUser(SAMPLE_USERNAME);
-  if (existing?.sampleMonth === thisMonth()) return logIn(SAMPLE_USERNAME);
-
-  await createUser({
-    username: SAMPLE_USERNAME, firstName: "Demo", lastName: "Student", email: "demo.student@example.com",
-    studentId: "DEMO-0001", university: "Example University", course: "BSc Computer Science", sampleMonth: thisMonth(),
-  }, "BudgetDemo2026!");
-  logIn(SAMPLE_USERNAME);
-
-  updateUser((user) => {
-    const idOf = (name) => user.categories.find((item) => item.name === name).id;
-    SAMPLE_PERCENT.forEach((percent, index) => {
-      const month = shiftMonth(thisMonth(), index - SAMPLE_PERCENT.length + 1);
-      const add = (kind, rows, factor) => rows.forEach(([day, name, amount, description]) => {
-        const date = `${month}-${String(day).padStart(2, "0")}`;
-        if (date <= today()) addRecord(user, "transactions", { kind, categoryId: idOf(name), amount: amount * factor, date, description });
-      });
-      add("income", SAMPLE_INCOME, 100);
-      add("expense", SAMPLE_EXPENSES, percent);
-      addRecord(user, "budgets", { month, categoryId: null, amount: 75000 });
-      SAMPLE_BUDGETS.forEach(([name, amount]) => addRecord(user, "budgets", { month, categoryId: idOf(name), amount: amount * 100 }));
-    });
-  });
 }
