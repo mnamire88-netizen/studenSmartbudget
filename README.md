@@ -68,7 +68,7 @@ dashboard/      Dashboard page
 reports/        Monthly report and six-month chart
 templates/      HTML pages, one folder per app
 static/css/     CSS files, one per purpose
-netlify/        Files for the Netlify link
+netlify/        HTML and CSS preview for Netlify, and the script that makes it
 docs/           Project report, guides and screenshots
 ```
 

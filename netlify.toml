@@ -1,15 +1,10 @@
-# Netlify shows this project at a netlify.app address.
+# Netlify publishes the HTML and CSS preview in netlify/public/.
 #
-# Netlify cannot run Django. It passes every request on to the Django server at
-# PythonAnywhere and returns the answer, so visitors only see the Netlify address.
+# The preview is made by "python netlify/build_preview.py". Netlify cannot run
+# Django, so login and saving do not work there. To connect Netlify to a running
+# Django server instead, see docs/DEPLOYMENT.md.
 
 [build]
   # A separate folder, so Netlify does not try to install requirements.txt.
   base = "netlify"
   publish = "public"
-
-[[redirects]]
-  from = "/*"
-  to = "https://PYTHONANYWHERE_USERNAME.pythonanywhere.com/:splat"
-  status = 200
-  force = true

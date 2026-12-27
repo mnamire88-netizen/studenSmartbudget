@@ -1,14 +1,32 @@
 # Publishing the project online
 
-The project uses three free services:
+Netlify can only show finished HTML and CSS. It cannot run Python, so there are two ways to publish:
 
-| Service | What it does |
-|---|---|
-| GitHub | Stores the code |
-| PythonAnywhere | Runs Django and keeps the database |
-| Netlify | Gives the public link and passes every request on to PythonAnywhere |
+| Way | What visitors can do | Services |
+|---|---|---|
+| **A. Preview** (used now) | Look at every page with sample data. Login and saving do not work | GitHub, Netlify |
+| **B. Full version** | Use everything: accounts, saving, warnings, reports | GitHub, PythonAnywhere, Netlify |
 
-Netlify cannot run Python on its own, which is why PythonAnywhere is needed. Visitors only see the Netlify link.
+## Way A: preview with HTML and CSS
+
+The script `netlify/build_preview.py` visits every page as a sample student and saves it as HTML in `netlify/public/`. It uses a temporary database, so no real records are published.
+
+1. Open https://app.netlify.com/start and sign in with GitHub.
+2. Choose **GitHub**, then select `studenSmartbudget`.
+3. Leave the build settings as they are, because `netlify.toml` contains them. Deploy the site.
+
+After changing a template or a CSS file, make the pages again and upload them. Netlify then updates by itself:
+
+```powershell
+.venv\Scripts\python netlify/build_preview.py
+git add .
+git commit -m "Update the preview"
+git push
+```
+
+## Way B: full version with Django
+
+PythonAnywhere runs Django and keeps the database. Netlify gives the public link and passes every request on to PythonAnywhere, so visitors only see the Netlify link.
 
 ```text
 Visitor  ->  SITE.netlify.app  ->  PYTHONANYWHERE_USERNAME.pythonanywhere.com  ->  Django and SQLite
@@ -19,12 +37,21 @@ Replace the words in capital letters with your own names:
 - `PYTHONANYWHERE_USERNAME`: your PythonAnywhere username
 - `SITE`: the name you choose on Netlify
 
-## Step 1: GitHub
+### Step 1: GitHub
 
 1. Create an account at https://github.com and open https://github.com/new.
 2. Name the repository `studenSmartbudget` and choose **Public**.
 3. Do not add a README, a .gitignore or a license, because the project already has its own files. Click **Create repository**.
-4. In `netlify.toml`, replace `PYTHONANYWHERE_USERNAME` with your PythonAnywhere username.
+4. Add this at the end of `netlify.toml`, with your own PythonAnywhere username. It makes Netlify show the Django server and not the preview:
+
+```toml
+[[redirects]]
+  from = "/*"
+  to = "https://PYTHONANYWHERE_USERNAME.pythonanywhere.com/:splat"
+  status = 200
+  force = true
+```
+
 5. In the VS Code terminal, run:
 
 ```powershell
@@ -40,7 +67,7 @@ The first line keeps your personal email address out of the public code history.
 
 The database (`db.sqlite3`) is never uploaded, because `.gitignore` excludes it.
 
-## Step 2: PythonAnywhere
+### Step 2: PythonAnywhere
 
 1. Create a free Beginner account at https://www.pythonanywhere.com.
 2. Open **Consoles**, start a **Bash** console and run:
@@ -91,7 +118,7 @@ application = get_wsgi_application()
 7. Save the file, go back to the Web page and click **Reload**.
 8. Open `https://PYTHONANYWHERE_USERNAME.pythonanywhere.com`. The login page should appear.
 
-## Step 3: Netlify
+### Step 3: Netlify
 
 1. Create an account at https://www.netlify.com and sign in with GitHub.
 2. Choose to add a new project from an existing repository, then select GitHub and `studenSmartbudget`.
@@ -99,7 +126,7 @@ application = get_wsgi_application()
 4. In the project settings, change the site name to the `SITE` name from the WSGI file. The two must match exactly, or forms are refused with "403 Forbidden".
 5. Open `https://SITE.netlify.app`. The login page should appear.
 
-## Step 4: Check before sending the link
+### Step 4: Check before sending the link
 
 Open the Netlify link in a private browser window and:
 
@@ -109,7 +136,7 @@ Open the Netlify link in a private browser window and:
 
 The online database starts empty, so register an account and add some records before the presentation.
 
-## Updating the online version
+### Updating the full version
 
 After changing the code on your computer:
 
@@ -125,7 +152,7 @@ git pull
 
 3. Click **Reload** on the PythonAnywhere Web page.
 
-## If something goes wrong
+### If something goes wrong
 
 | Problem | Solution |
 |---|---|

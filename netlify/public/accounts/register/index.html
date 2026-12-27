@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account | Student Smart Budget Manager</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/layout.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+  <link rel="stylesheet" href="/static/css/forms.css">
+  <link rel="stylesheet" href="/static/css/auth.css">
+</head>
+<body>
+<div class="auth">
+  <div class="auth-side">
+    <span class="brand"><svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="3" y="16" width="6" height="12" rx="2" fill="#e0653a"/><rect x="13" y="10" width="6" height="18" rx="2" fill="#fff"/><rect x="23" y="4" width="6" height="24" rx="2" fill="#4aa8d8"/></svg>
+<span>Student Smart<br>Budget Manager</span>
+</span>
+    <div class="auth-art" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <p class="auth-text">Record what comes in, record what goes out, and see how much of this month's budget is left.</p>
+  </div>
+  <main class="auth-main">
+    <div class="auth-form">
+      <p class="alert"><strong>Preview with sample data.</strong> Login and saving work in the full Django version of this project.</p>
+<h1>Create an account</h1>
+<form action="/preview/" class="form form-two-columns">
+<div class="field ">
+  <label for="id_first_name">First name</label>
+  <input disabled type="text" maxlength="150" autofocus autocomplete="given-name" required id="id_first_name">
+</div>
+<div class="field ">
+  <label for="id_last_name">Last name</label>
+  <input disabled type="text" maxlength="150" autocomplete="family-name" required id="id_last_name">
+</div>
+<div class="field ">
+  <label for="id_email">Email</label>
+  <input disabled type="email" maxlength="320" autocomplete="email" required id="id_email">
+</div>
+<div class="field ">
+  <label for="id_student_id">Student ID</label>
+  <input disabled type="text" maxlength="30" required id="id_student_id">
+</div>
+<div class="field ">
+  <label for="id_university">University</label>
+  <input disabled type="text" maxlength="120" required id="id_university">
+</div>
+<div class="field ">
+  <label for="id_username">Username</label>
+  <input disabled type="text" maxlength="150" autocapitalize="none" autocomplete="username" required aria-describedby="id_username_helptext" id="id_username">
+  <div class="help" id="id_username_helptext">Letters, numbers and @ . + - _ only.</div>
+</div>
+<div class="field ">
+  <label for="id_password1">Password</label>
+  <input disabled type="password" autocomplete="new-password" required aria-describedby="id_password1_helptext" id="id_password1">
+  <div class="help" id="id_password1_helptext"><ul><li>Your password can’t be too similar to your other personal information.</li><li>Your password must contain at least 8 characters.</li><li>Your password can’t be a commonly used password.</li><li>Your password can’t be entirely numeric.</li></ul></div>
+</div>
+<div class="field ">
+  <label for="id_password2">Password confirmation</label>
+  <input disabled type="password" autocomplete="new-password" required aria-describedby="id_password2_helptext" id="id_password2">
+  <div class="help" id="id_password2_helptext">Enter the same password as before, for verification.</div>
+</div>
+  <button type="submit" class="button button-wide">Create account</button>
+</form>
+<p class="auth-switch">Already registered? <a href="/accounts/login/">Log in</a></p>
+    </div>
+  </main>
+</div>
+</body>
+</html>

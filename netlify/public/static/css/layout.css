@@ -1,0 +1,193 @@
+/* layout.css: sidebar, page header and the small-screen menu. */
+
+.shell {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #ffffff;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: #ffffff;
+}
+
+.brand-mark {
+  flex: none;
+}
+
+/* --- Sidebar --- */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  height: 100vh;
+  padding: 1.5rem 0.875rem;
+  overflow-y: auto;
+  background: var(--navy);
+}
+
+.sidebar .brand {
+  padding: 0 0.75rem;
+}
+
+.nav {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.nav-account {
+  margin-top: auto;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--navy-light);
+}
+
+.nav a,
+.nav button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: none;
+  color: #c6d6e0;
+  font: inherit;
+  font-size: 0.9375rem;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav a:hover,
+.nav button:hover {
+  background: var(--navy-light);
+  color: #ffffff;
+}
+
+.nav a[aria-current="page"] {
+  background: #ffffff;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+/* --- Content --- */
+
+.content {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+  width: 100%;
+  max-width: 74rem;
+  padding: 2rem 2.25rem 3rem;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+}
+
+.subheading {
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+/* --- Small-screen menu --- */
+
+.topbar,
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background: var(--navy);
+    color: #ffffff;
+    font-size: 0.875rem;
+  }
+
+  .menu-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #3a627d;
+    border-radius: var(--radius-small);
+    cursor: pointer;
+  }
+
+  /* The checkbox is invisible but can still be reached with the keyboard. */
+  .menu-toggle {
+    display: block;
+    position: absolute;
+    top: 1.25rem;
+    right: 1.5rem;
+    opacity: 0;
+  }
+
+  .menu-toggle:focus-visible ~ .topbar .menu-button {
+    outline: 3px solid #4aa8d8;
+    outline-offset: 2px;
+  }
+
+  .shell {
+    display: block;
+    min-height: 0;
+  }
+
+  .sidebar {
+    position: static;
+    display: none;
+    gap: 0.75rem;
+    height: auto;
+    padding: 0.5rem 0.875rem 1rem;
+  }
+
+  .menu-toggle:checked ~ .shell .sidebar {
+    display: flex;
+  }
+
+  .sidebar .brand {
+    display: none;
+  }
+
+  .content {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+
+  .two-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

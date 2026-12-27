@@ -1,0 +1,130 @@
+/* base.css: colours, fonts and basic elements used on every page. */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces and text */
+  --page: #f2f5f7;
+  --surface: #ffffff;
+  --line: #dde5ea;
+  --ink: #16242e;
+  --muted: #566773;
+
+  /* Brand */
+  --navy: #0f2f45;
+  --navy-light: #1b4663;
+  --accent: #17678f;
+  --accent-dark: #10506f;
+
+  /* Blue always means income and orange always means expenses.
+     The pair stays distinguishable for colour-blind readers. */
+  --income: #1c7fb0;
+  --expense: #e0653a;
+
+  /* Budget levels, each with a pale version for backgrounds */
+  --ok: #2b8a57;
+  --ok-pale: #dcefe4;
+  --warning: #e5a11a;
+  --warning-pale: #fcf0d3;
+  --danger: #c93636;
+  --danger-pale: #fae1e0;
+
+  --radius: 10px;
+  --radius-small: 7px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.625rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--accent-dark);
+}
+
+:focus-visible {
+  outline: 3px solid #4aa8d8;
+  outline-offset: 2px;
+}
+
+.icon {
+  flex: none;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Hidden on screen, but still read aloud by screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.not-found {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  max-width: 34rem;
+  margin: 18vh auto 0;
+  padding: 0 1.5rem;
+}

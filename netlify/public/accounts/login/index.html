@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | Student Smart Budget Manager</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/layout.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+  <link rel="stylesheet" href="/static/css/forms.css">
+  <link rel="stylesheet" href="/static/css/auth.css">
+</head>
+<body>
+<div class="auth">
+  <div class="auth-side">
+    <span class="brand"><svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="3" y="16" width="6" height="12" rx="2" fill="#e0653a"/><rect x="13" y="10" width="6" height="18" rx="2" fill="#fff"/><rect x="23" y="4" width="6" height="24" rx="2" fill="#4aa8d8"/></svg>
+<span>Student Smart<br>Budget Manager</span>
+</span>
+    <div class="auth-art" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <p class="auth-text">Record what comes in, record what goes out, and see how much of this month's budget is left.</p>
+  </div>
+  <main class="auth-main">
+    <div class="auth-form">
+      <p class="alert"><strong>Preview with sample data.</strong> Login and saving work in the full Django version of this project.</p>
+<h1>Log in</h1>
+<form action="/dashboard/" class="form">
+<div class="field ">
+  <label for="id_username">Username</label>
+  <input disabled type="text" autofocus autocapitalize="none" autocomplete="username" maxlength="150" required id="id_username">
+</div>
+<div class="field ">
+  <label for="id_password">Password</label>
+  <input disabled type="password" autocomplete="current-password" required id="id_password">
+</div>
+  <button type="submit" class="button button-wide">Open the sample account</button>
+</form>
+<p class="auth-switch">New here? <a href="/accounts/register/">Create an account</a></p>
+    </div>
+  </main>
+</div>
+</body>
+</html>

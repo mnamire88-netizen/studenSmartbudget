@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Student Smart Budget Manager</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/layout.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+  <link rel="stylesheet" href="/static/css/forms.css">
+<link rel="stylesheet" href="/static/css/charts.css">
+<link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Show menu">
+<div class="topbar">
+  <span class="brand"><svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="3" y="16" width="6" height="12" rx="2" fill="#e0653a"/><rect x="13" y="10" width="6" height="18" rx="2" fill="#fff"/><rect x="23" y="4" width="6" height="24" rx="2" fill="#4aa8d8"/></svg>
+<span>Student Smart<br>Budget Manager</span>
+</span>
+  <label for="menu-toggle" class="menu-button">
+<svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 7h16M4 12h16M4 17h16"/>
+</svg>
+ Menu</label>
+</div>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="/dashboard/"><svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="3" y="16" width="6" height="12" rx="2" fill="#e0653a"/><rect x="13" y="10" width="6" height="18" rx="2" fill="#fff"/><rect x="23" y="4" width="6" height="24" rx="2" fill="#4aa8d8"/></svg>
+<span>Student Smart<br>Budget Manager</span>
+</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/dashboard/" aria-current="page">
+<svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="3.5" y="3.5" width="7" height="9" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.5"/>
+</svg>
+ Dashboard</a>
+      <a href="/transactions/" >
+<svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M8.5 6h12M8.5 12h12M8.5 18h12M4 6h.01M4 12h.01M4 18h.01"/>
+</svg>
+ My Transactions</a>
+      <a href="/transactions/income/add/" >
+<svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4.5 20h15"/>
+</svg>
+ Add Income</a>
+      <a href="/transactions/expense/add/" >
+<svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4.5 20h15"/>
+</svg>
+ Add Expense</a>
+      <a href="/budgets/" >
+<svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 6"/>
+</svg>
+ My Budget</a>
+      <a href="/transactions/categories/" >
+<svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M11.5 3.5H5A1.5 1.5 0 0 0 3.5 5v6.5l8.6 8.6a1.5 1.5 0 0 0 2.1 0l5.9-5.9a1.5 1.5 0 0 0 0-2.1zM8 8h.01"/>
+</svg>
+ Categories</a>
+      <a href="/reports/" >
+<svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 20h16M7 16v-4M12 16V7M17 16v-6"/>
+</svg>
+ Reports</a>
+    </nav>
+    <div class="nav nav-account">
+      <a href="/accounts/profile/" >
+<svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/>
+</svg>
+ Profile</a>
+      <form action="/accounts/login/">
+        <button type="submit">
+<svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M14 4.5H6A1.5 1.5 0 0 0 4.5 6v12A1.5 1.5 0 0 0 6 19.5h8M10 12h10.5M17 8.5l3.5 3.5-3.5 3.5"/>
+</svg>
+ Logout</button>
+      </form>
+    </div>
+  </aside>
+  <main class="content" id="content">
+    <header class="page-header">
+      <div>
+        <h1>Hello, Demo</h1>
+        <p class="subheading">Your finances for December 2026</p>
+      </div>
+    </header>
+    <p class="alert"><strong>Preview with sample data.</strong> Login and saving work in the full Django version of this project.</p>
+<div class="messages">
+  <p class="alert alert-warning"><strong>Budget warning.</strong> You have used 90% of your monthly budget for December 2026. $68.00 is left.</p>
+  <p class="alert alert-error"><strong>Budget warning.</strong> You are $11.50 over your Food budget for December 2026.</p>
+  <p class="alert alert-warning"><strong>Budget warning.</strong> You have used 88% of your Transportation budget for December 2026. $7.80 is left.</p>
+</div>
+<section class="stats" aria-label="Summary">
+  <div class="stat stat-main">
+    <h2>Total Balance</h2>
+    <p class="stat-value">$1,798.00</p>
+    <p class="stat-note">All income minus all expenses</p>
+  </div>
+  <div class="stat">
+    <h2><span class="key key-income"></span> Total Income</h2>
+    <p class="stat-value">$5,580.00</p>
+    <p class="stat-note">$930.00 this month</p>
+  </div>
+  <div class="stat">
+    <h2><span class="key key-expense"></span> Total Expenses</h2>
+    <p class="stat-value">$3,782.00</p>
+    <p class="stat-note">$682.00 this month</p>
+  </div>
+  <div class="stat">
+    <h2>Remaining Budget</h2>
+    <p class="stat-value">$68.00</p>
+    <p class="stat-note">of $750.00 for December</p>
+  </div>
+</section>
+<div class="dashboard-grid">
+  <section class="card area-budget">
+    <div class="card-header">
+      <h2>Monthly Budget Overview</h2>
+      <a href="/budgets/">View budgets</a>
+    </div>
+<div class="budget-status">
+  <div class="budget-status-head">
+    <span class="budget-name">Monthly budget</span>
+    <span class="badge badge-warning">Near limit</span>
+  </div>
+<div class="meter meter-warning" role="img" aria-label="90% of the budget is spent">
+  <span style="width: 90%"></span>
+</div>
+  <div class="budget-status-foot">
+    <span>$682.00 of $750.00 spent (90%)</span>
+    <span>$68.00 left</span>
+  </div>
+</div>
+<div class="budget-status">
+  <div class="budget-status-head">
+    <span class="budget-name">Food</span>
+    <span class="badge badge-over">Over budget</span>
+  </div>
+<div class="meter meter-over" role="img" aria-label="106% of the budget is spent">
+  <span style="width: 100%"></span>
+</div>
+  <div class="budget-status-foot">
+    <span>$181.50 of $170.00 spent (106%)</span>
+    <span>Over by $11.50</span>
+  </div>
+</div>
+<div class="budget-status">
+  <div class="budget-status-head">
+    <span class="budget-name">Transportation</span>
+    <span class="badge badge-warning">Near limit</span>
+  </div>
+<div class="meter meter-warning" role="img" aria-label="88% of the budget is spent">
+  <span style="width: 88%"></span>
+</div>
+  <div class="budget-status-foot">
+    <span>$57.20 of $65.00 spent (88%)</span>
+    <span>$7.80 left</span>
+  </div>
+</div>
+<div class="budget-status">
+  <div class="budget-status-head">
+    <span class="budget-name">Education</span>
+    <span class="badge badge-ok">On track</span>
+  </div>
+<div class="meter meter-ok" role="img" aria-label="49% of the budget is spent">
+  <span style="width: 49%"></span>
+</div>
+  <div class="budget-status-foot">
+    <span>$49.50 of $100.00 spent (49%)</span>
+    <span>$50.50 left</span>
+  </div>
+</div>
+<div class="budget-status">
+  <div class="budget-status-head">
+    <span class="budget-name">Entertainment</span>
+    <span class="badge badge-ok">On track</span>
+  </div>
+<div class="meter meter-ok" role="img" aria-label="49% of the budget is spent">
+  <span style="width: 49%"></span>
+</div>
+  <div class="budget-status-foot">
+    <span>$19.80 of $40.00 spent (49%)</span>
+    <span>$20.20 left</span>
+  </div>
+</div>
+  </section>
+  <section class="card area-actions">
+    <div class="card-header"><h2>Quick Actions</h2></div>
+    <div class="quick-actions">
+      <a href="/transactions/expense/add/">
+<svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4.5 20h15"/>
+</svg>
+ Add expense</a>
+      <a href="/transactions/income/add/">
+<svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4.5 20h15"/>
+</svg>
+ Add income</a>
+      <a href="/budgets/">
+<svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 6"/>
+</svg>
+ Manage budget</a>
+      <a href="/reports/">
+<svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 20h16M7 16v-4M12 16V7M17 16v-6"/>
+</svg>
+ View report</a>
+    </div>
+  </section>
+  <section class="card area-expenses">
+    <div class="card-header">
+      <h2>Expense Summary</h2>
+      <span class="card-note">December 2026</span>
+    </div>
+<ul class="bar-list">
+  <li>
+    <span class="bar-name">Accommodation</span>
+    <span class="bar-track"><span class="bar bar-expense" style="width: 100%"></span></span>
+    <span class="bar-value">$308.00</span>
+  </li>
+  <li>
+    <span class="bar-name">Food</span>
+    <span class="bar-track"><span class="bar bar-expense" style="width: 59%"></span></span>
+    <span class="bar-value">$181.50</span>
+  </li>
+  <li>
+    <span class="bar-name">Transportation</span>
+    <span class="bar-track"><span class="bar bar-expense" style="width: 19%"></span></span>
+    <span class="bar-value">$57.20</span>
+  </li>
+  <li>
+    <span class="bar-name">Education</span>
+    <span class="bar-track"><span class="bar bar-expense" style="width: 16%"></span></span>
+    <span class="bar-value">$49.50</span>
+  </li>
+  <li>
+    <span class="bar-name">Personal Expenses</span>
+    <span class="bar-track"><span class="bar bar-expense" style="width: 12%"></span></span>
+    <span class="bar-value">$38.50</span>
+  </li>
+  <li>
+    <span class="bar-name">Internet</span>
+    <span class="bar-track"><span class="bar bar-expense" style="width: 9%"></span></span>
+    <span class="bar-value">$27.50</span>
+  </li>
+</ul>
+  </section>
+  <section class="card area-income">
+    <div class="card-header">
+      <h2>Income Summary</h2>
+      <span class="card-note">December 2026</span>
+    </div>
+<ul class="bar-list">
+  <li>
+    <span class="bar-name">Monthly Allowance</span>
+    <span class="bar-track"><span class="bar bar-income" style="width: 100%"></span></span>
+    <span class="bar-value">$450.00</span>
+  </li>
+  <li>
+    <span class="bar-name">Scholarship</span>
+    <span class="bar-track"><span class="bar bar-income" style="width: 67%"></span></span>
+    <span class="bar-value">$300.00</span>
+  </li>
+  <li>
+    <span class="bar-name">Part-time Work</span>
+    <span class="bar-track"><span class="bar bar-income" style="width: 40%"></span></span>
+    <span class="bar-value">$180.00</span>
+  </li>
+</ul>
+  </section>
+  <section class="card area-recent">
+    <div class="card-header">
+      <h2>Recent Transactions</h2>
+      <a href="/transactions/">View all</a>
+    </div>
+<table class="table table-stack">
+  <thead>
+    <tr>
+      <th scope="col">Date</th>
+      <th scope="col">Type</th>
+      <th scope="col">Category</th>
+      <th scope="col">Description</th>
+      <th scope="col" class="number">Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Date" class="nowrap">24 Dec 2026</td>
+      <td data-label="Type"><span class="type type-expense">Expense</span></td>
+      <td data-label="Category">Transportation</td>
+      <td data-label="Description" class="description">Trip home</td>
+      <td data-label="Amount" class="number">−$24.20</td>
+    </tr>
+    <tr>
+      <td data-label="Date" class="nowrap">20 Dec 2026</td>
+      <td data-label="Type"><span class="type type-expense">Expense</span></td>
+      <td data-label="Category">Personal Expenses</td>
+      <td data-label="Description" class="description">Toiletries</td>
+      <td data-label="Amount" class="number">−$38.50</td>
+    </tr>
+    <tr>
+      <td data-label="Date" class="nowrap">17 Dec 2026</td>
+      <td data-label="Type"><span class="type type-expense">Expense</span></td>
+      <td data-label="Category">Food</td>
+      <td data-label="Description" class="description">Groceries</td>
+      <td data-label="Amount" class="number">−$60.50</td>
+    </tr>
+    <tr>
+      <td data-label="Date" class="nowrap">15 Dec 2026</td>
+      <td data-label="Type"><span class="type type-income">Income</span></td>
+      <td data-label="Category">Part-time Work</td>
+      <td data-label="Description" class="description">Library assistant shifts</td>
+      <td data-label="Amount" class="number">+$180.00</td>
+    </tr>
+    <tr>
+      <td data-label="Date" class="nowrap">13 Dec 2026</td>
+      <td data-label="Type"><span class="type type-expense">Expense</span></td>
+      <td data-label="Category">Entertainment</td>
+      <td data-label="Description" class="description">Cinema with friends</td>
+      <td data-label="Amount" class="number">−$19.80</td>
+    </tr>
+    <tr>
+      <td data-label="Date" class="nowrap">10 Dec 2026</td>
+      <td data-label="Type"><span class="type type-expense">Expense</span></td>
+      <td data-label="Category">Food</td>
+      <td data-label="Description" class="description">Campus meals</td>
+      <td data-label="Amount" class="number">−$52.80</td>
+    </tr>
+  </tbody>
+</table>
+  </section>
+</div>
+  </main>
+</div>
+</body>
+</html>

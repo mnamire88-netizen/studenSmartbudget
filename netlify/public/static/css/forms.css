@@ -1,0 +1,105 @@
+/* forms.css: labels, inputs and validation messages. */
+
+.form {
+  display: grid;
+  gap: 1.125rem;
+}
+
+.form-two-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+/* Everything that is not a field spans both columns. */
+.form-two-columns > :not(.field) {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.field label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #a9bac5;
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.field input:hover,
+.field select:hover {
+  border-color: var(--accent);
+}
+
+.field-invalid input,
+.field-invalid select {
+  border-color: var(--danger);
+}
+
+.errorlist {
+  color: #a82727;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.alert .errorlist {
+  color: inherit;
+  font-size: inherit;
+}
+
+.help {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.help ul {
+  display: grid;
+  gap: 0.125rem;
+  padding-left: 1.125rem;
+  list-style: disc;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* --- Filter bar on the transactions page --- */
+
+.filters {
+  grid-template-columns: 12.5rem 13rem minmax(10rem, 1fr) auto;
+  align-items: end;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.filters .button {
+  min-height: 2.75rem;
+}
+
+@media (max-width: 1100px) {
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .form-two-columns,
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
