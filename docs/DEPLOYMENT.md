@@ -1,28 +1,25 @@
 # Publishing the project online
 
-Netlify can only show finished HTML and CSS. It cannot run Python, so there are two ways to publish:
+The project exists in two versions with the same design:
 
-| Way | What visitors can do | Services |
-|---|---|---|
-| **A. Preview** (used now) | Look at every page with sample data. Login and saving do not work | GitHub, Netlify |
-| **B. Full version** | Use everything: accounts, saving, warnings, reports | GitHub, PythonAnywhere, Netlify |
+| Version | Made with | Where records are kept | Services |
+|---|---|---|---|
+| **A. Browser version** (online now) | HTML, CSS, JavaScript | In the visitor's own browser | GitHub, Netlify |
+| **B. Full version** | Python, Django, HTML, CSS | In a database on a server | GitHub, PythonAnywhere, Netlify |
 
-## Way A: preview with HTML and CSS
+## Way A: browser version
 
-The script `netlify/build_preview.py` visits every page as a sample student and saves it as HTML in `netlify/public/`. It uses a temporary database, so no real records are published.
+The files are in `netlify/public/`. Netlify publishes them again after every push to GitHub, at https://smarstudentbudget.netlify.app.
 
-1. Open https://app.netlify.com/start and sign in with GitHub.
-2. Choose **GitHub**, then select `studenSmartbudget`.
-3. Leave the build settings as they are, because `netlify.toml` contains them. Deploy the site.
+Accounts and records are saved with `localStorage`, so they stay in one browser. They do not open on another device, and they are lost if the browser data is cleared. Passwords are saved only as a salted hash, but anyone who uses the same browser profile can read the records.
 
-After changing a template or a CSS file, make the pages again and upload them. Netlify then updates by itself:
-
-```powershell
-.venv\Scripts\python netlify/build_preview.py
-git add .
-git commit -m "Update the preview"
-git push
-```
+| File | What it does |
+|---|---|
+| `index.html` | The only HTML page. It loads the styles and scripts |
+| `css/` | Copies of the files in `static/css/` |
+| `js/data.js` | Accounts, saving and calculations |
+| `js/pages.js` | The HTML of every page |
+| `js/app.js` | Chooses the page, checks forms and saves |
 
 ## Way B: full version with Django
 
@@ -42,7 +39,7 @@ Replace the words in capital letters with your own names:
 1. Create an account at https://github.com and open https://github.com/new.
 2. Name the repository `studenSmartbudget` and choose **Public**.
 3. Do not add a README, a .gitignore or a license, because the project already has its own files. Click **Create repository**.
-4. Add this at the end of `netlify.toml`, with your own PythonAnywhere username. It makes Netlify show the Django server and not the preview:
+4. Add this at the end of `netlify.toml`, with your own PythonAnywhere username. It makes Netlify show the Django server and not the browser version:
 
 ```toml
 [[redirects]]

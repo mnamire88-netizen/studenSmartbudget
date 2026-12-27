@@ -1,8 +1,5 @@
-# Netlify publishes the HTML and CSS preview in netlify/public/.
-#
-# The preview is made by "python netlify/build_preview.py". Netlify cannot run
-# Django, so login and saving do not work there. To connect Netlify to a running
-# Django server instead, see docs/DEPLOYMENT.md.
+# Netlify publishes the HTML, CSS and JavaScript version in netlify/public/.
+# It needs no server, because records are saved in the visitor's browser.
 
 [build]
   # A separate folder, so Netlify does not try to install requirements.txt.

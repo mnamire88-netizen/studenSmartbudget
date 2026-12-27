@@ -1,6 +1,8 @@
 # Student Smart Budget Manager
 
-A web application that helps university students record income and expenses, set monthly budgets and see where their money goes. Built with Python, Django, HTML and CSS, with a SQLite database. It uses no JavaScript and no front-end framework.
+**Online:** https://smarstudentbudget.netlify.app (browser version, made with HTML, CSS and JavaScript)
+
+A web application that helps university students record income and expenses, set monthly budgets and see where their money goes. Built with Python, Django, HTML and CSS, with a SQLite database. The Django version uses no JavaScript and no front-end framework.
 
 ## Run the project
 
@@ -68,7 +70,7 @@ dashboard/      Dashboard page
 reports/        Monthly report and six-month chart
 templates/      HTML pages, one folder per app
 static/css/     CSS files, one per purpose
-netlify/        HTML and CSS preview for Netlify, and the script that makes it
+netlify/        Browser version for Netlify (HTML, CSS, JavaScript)
 docs/           Project report, guides and screenshots
 ```
 
